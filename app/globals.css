@@ -79,6 +79,21 @@
     background: radial-gradient(50% 50% at 50% 50%, #3a1580, #160a36 55%, #0b0620);
   }
 
+  /* Desktop: scale the 414x868 iPhone so the page fills the window height without scrolling.
+     tan(atan2(a, b)) divides two lengths into a plain number. */
+  @media (width >= 64rem) {
+    .stage {
+      --fit: clamp(0.6, min(tan(atan2(100dvh - 64px, 868px)), tan(atan2(38vw, 414px))), 1.3);
+      width: calc(414px * var(--fit));
+      height: calc(868px * var(--fit));
+    }
+    .stage > * {
+      width: 414px;
+      transform: scale(var(--fit));
+      transform-origin: 0 0;
+    }
+  }
+
   .screen {
     position: absolute;
     inset: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);

@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { FIGMA_URL, INITIAL_FLOW, STEPS, type Flow, type Step } from "@/lib/data";
+import { FigmaIcon, RestartIcon } from "./icons";
 import { IphoneFrame, IphoneOverlay } from "./iphone-frame";
 import { SCREENS } from "./screens";
 
 const PILL =
-  "inline-flex h-11 items-center rounded-full px-5 text-[15px] font-medium transition-colors focus-visible:outline-violet";
+  "inline-flex h-11 items-center gap-2.5 rounded-full px-5 text-[15px] font-medium transition-colors focus-visible:outline-violet";
 
 export function Prototype() {
   const [flow, setFlow] = useState<Flow>(INITIAL_FLOW);
@@ -39,10 +40,10 @@ export function Prototype() {
   const { title, note } = STEPS[flow.step];
 
   return (
-    <div className="flex min-h-dvh flex-col lg:p-10">
-      <main className="mx-auto grid w-full flex-1 justify-center lg:grid-cols-[1fr_414px_1fr] lg:gap-x-10 xl:gap-x-14">
-        <aside className="hidden max-w-[320px] flex-col items-start justify-self-end pt-[200px] text-night lg:flex">
-          <p className="font-pixel text-[12px] leading-none text-magenta">RETROFY V1</p>
+    <div className="min-h-dvh lg:grid lg:px-10 lg:py-8">
+      <main className="mx-auto grid w-full justify-center lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-x-10 xl:gap-x-14">
+        <aside className="hidden max-w-[320px] flex-col items-start justify-self-end text-night lg:flex">
+          <p className="font-pixel text-[12px] leading-none text-magenta">RETROFY CONCEPT</p>
           <h1 className="mt-6 text-[34px] leading-[1.12] font-bold tracking-tight text-balance">
             Onboarding and paywall concept for CJ Apps
           </h1>
@@ -56,6 +57,7 @@ export function Prototype() {
               rel="noreferrer"
               className={`${PILL} bg-night text-white hover:bg-violet`}
             >
+              <FigmaIcon />
               View in Figma
             </a>
             <button
@@ -63,12 +65,13 @@ export function Prototype() {
               onClick={restart}
               className={`${PILL} border border-[#cfc4ee] text-night hover:bg-white`}
             >
+              <RestartIcon />
               Restart
             </button>
           </div>
         </aside>
 
-        <div className="w-screen max-w-[430px] lg:w-[414px]">
+        <div className="stage max-lg:w-screen max-lg:max-w-[430px]">
           <IphoneFrame>
             <div
               ref={phone}
@@ -97,13 +100,13 @@ export function Prototype() {
               <IphoneOverlay />
             </div>
           </IphoneFrame>
-          <div aria-live="polite" className="mt-6 hidden min-h-[96px] px-3 lg:block">
-            <p className="font-pixel text-[12px] leading-none text-violet">
-              0{flow.step + 1} {title}
-            </p>
-            <p className="mt-3 text-[15px] leading-6 text-[#574a80]">{note}</p>
-          </div>
         </div>
+        <aside aria-live="polite" className="hidden min-h-[190px] max-w-[300px] lg:block">
+          <p className="font-pixel text-[12px] leading-[18px] text-violet">
+            0{flow.step + 1} {title}
+          </p>
+          <p className="mt-3 text-[17px] leading-[26px] text-[#574a80]">{note}</p>
+        </aside>
       </main>
     </div>
   );
