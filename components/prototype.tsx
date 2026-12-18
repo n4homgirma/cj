@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FIGMA_URL, INITIAL_FLOW, STEPS, type Flow, type Step } from "@/lib/data";
 import { FigmaIcon, RestartIcon } from "./icons";
 import { IphoneFrame, IphoneOverlay } from "./iphone-frame";
@@ -11,23 +11,12 @@ const PILL =
 
 export function Prototype() {
   const [flow, setFlow] = useState<Flow>(INITIAL_FLOW);
-  // Snapshot of the screen that is sliding out; it keeps its own data while it leaves.
-  const [leaving, setLeaving] = useState<Flow | null>(null);
-  // Slide direction: 1 forward, -1 back, 0 before the first navigation (no animation on load).
-  const [dir, setDir] = useState<-1 | 0 | 1>(0);
   const phone = useRef<HTMLDivElement>(null);
   const shownStep = useRef<Step>(flow.step);
 
   const update = (patch: Partial<Flow>) => setFlow((f) => ({ ...f, ...patch }));
-  const show = (next: Flow) => {
-    if (next.step !== flow.step) {
-      setLeaving(flow);
-      setDir(next.step > flow.step ? 1 : -1);
-    }
-    setFlow(next);
-  };
-  const go = (step: Step) => show({ ...flow, step });
-  const restart = () => show(INITIAL_FLOW);
+  const go = (step: Step) => update({ step });
+  const restart = () => setFlow(INITIAL_FLOW);
 
   useEffect(() => {
     if (shownStep.current === flow.step) return;
@@ -38,6 +27,7 @@ export function Prototype() {
   }, [flow.step]);
 
   const { title, note } = STEPS[flow.step];
+  const Screen = SCREENS[flow.step];
 
   return (
     <div className="min-h-dvh lg:grid lg:px-10 lg:py-8">
@@ -75,28 +65,11 @@ export function Prototype() {
           <IphoneFrame>
             <div
               ref={phone}
-              style={{ "--dir": dir } as CSSProperties}
               className="phone relative h-dvh overflow-hidden lg:h-[844px] lg:rounded-[44px]"
             >
-              {SCREENS.map((Screen, i) => {
-                const current = i === flow.step;
-                const data = current ? flow : leaving?.step === i ? leaving : null;
-                if (!data) return null;
-                return (
-                  <section
-                    key={i}
-                    aria-label={STEPS[i].title}
-                    data-current={current || undefined}
-                    inert={!current}
-                    onAnimationEnd={(e) => {
-                      if (!current && e.target === e.currentTarget) setLeaving(null);
-                    }}
-                    className={`screen ${current ? (dir ? "screen-enter" : "") : "screen-exit"}`}
-                  >
-                    <Screen flow={data} update={update} go={go} restart={restart} />
-                  </section>
-                );
-              })}
+              <section key={flow.step} aria-label={title} data-current className="screen">
+                <Screen flow={flow} update={update} go={go} restart={restart} />
+              </section>
               <IphoneOverlay />
             </div>
           </IphoneFrame>
