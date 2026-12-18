@@ -8,7 +8,7 @@ export function Cta({ className = "", ...props }: ComponentProps<"button">) {
   return (
     <button
       type="button"
-      className={`cta h-[60px] w-full shrink-0 rounded-[30px] text-[18px] font-bold text-ink ${className}`}
+      className={`cta h-[60px] w-full shrink-0 rounded-[30px] text-[18px] font-bold text-ink disabled:text-soft ${className}`}
       {...props}
     />
   );

@@ -109,7 +109,6 @@
   }
   .cta:disabled {
     background: var(--color-panel-on);
-    color: var(--color-soft);
     box-shadow: none;
   }
   .cta::after {
