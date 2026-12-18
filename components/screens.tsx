@@ -30,9 +30,30 @@ function Welcome({ go }: ScreenProps) {
       <div className="relative min-h-40 flex-1" aria-hidden>
         <div className="absolute top-[20%] left-1/2 h-[206px] w-[390px] origin-top -translate-x-1/2 short:top-[12%] tiny:scale-75">
           <div className="absolute -top-[30px] left-[45px] size-[300px] rounded-full bg-magenta opacity-35 blur-[45px]" />
-          <Cartridge colors={CONSOLES[2].colors} rotate={12} left={54.7} top={60} time={3.4} delay={-1.2} />
-          <Cartridge colors={CONSOLES[4].colors} rotate={0} left={140} top={0} time={2.8} delay={-0.4} />
-          <Cartridge colors={CONSOLES[1].colors} rotate={-12} left={223} top={37} time={3.9} delay={-2.3} />
+          <Cartridge
+            colors={CONSOLES[2].colors}
+            rotate={12}
+            left={54.7}
+            top={60}
+            time={3.4}
+            delay={-1.2}
+          />
+          <Cartridge
+            colors={CONSOLES[4].colors}
+            rotate={0}
+            left={140}
+            top={0}
+            time={2.8}
+            delay={-0.4}
+          />
+          <Cartridge
+            colors={CONSOLES[1].colors}
+            rotate={-12}
+            left={223}
+            top={37}
+            time={3.9}
+            delay={-2.3}
+          />
         </div>
       </div>
       <div className="relative shrink-0 px-6 pb-3">
@@ -104,8 +125,20 @@ function PickConsoles({ flow, update, go }: ScreenProps) {
                 <span className="text-[12px] leading-[15px] text-soft">{subtitle}</span>
                 {selected && (
                   <span className="pop absolute top-3 right-3 grid size-6 place-items-center">
-                    <Image src="/icons/badge.svg" alt="" width={24} height={24} className="absolute" />
-                    <Image src="/icons/check.svg" alt="" width={14} height={14} className="relative" />
+                    <Image
+                      src="/icons/badge.svg"
+                      alt=""
+                      width={24}
+                      height={24}
+                      className="absolute"
+                    />
+                    <Image
+                      src="/icons/check.svg"
+                      alt=""
+                      width={14}
+                      height={14}
+                      className="relative"
+                    />
                   </span>
                 )}
               </button>
@@ -115,7 +148,9 @@ function PickConsoles({ flow, update, go }: ScreenProps) {
       </div>
       <div className={BOTTOM}>
         <Cta disabled={picked.length === 0} onClick={() => go(2)}>
-          {picked.length === 0 ? "Pick at least one" : `Continue with ${countConsoles(picked.length)}`}
+          {picked.length === 0
+            ? "Pick at least one"
+            : `Continue with ${countConsoles(picked.length)}`}
         </Cta>
       </div>
     </>
@@ -174,7 +209,7 @@ function Paywall({ flow, update, go }: ScreenProps) {
         <IconButton icon="close" size={36} label="Maybe later" onClick={() => go(4)} />
       </div>
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pt-2">
-        <div className="mt-auto flex shrink-0 flex-col gap-[18px]">
+        <div className="flex shrink-0 grow flex-col justify-between gap-[18px]">
           <div className="flex items-center gap-3.5 rounded-[18px] bg-panel px-3.5 py-3">
             <Controller skin={flow.skin} width={72} />
             <p className="text-[13px] leading-[18px] font-medium text-pale">
@@ -182,15 +217,20 @@ function Paywall({ flow, update, go }: ScreenProps) {
               up
             </p>
           </div>
-          <Title className="text-[28px] leading-[34px]">Unlock every console</Title>
-          <ul className="flex flex-col gap-2.5">
-            {PERKS.map((perk) => (
-              <li key={perk} className="flex items-center gap-2.5 text-[15px] leading-[22px] text-pale">
-                <Image src="/icons/perk.svg" alt="" width={22} height={22} />
-                {perk}
-              </li>
-            ))}
-          </ul>
+          <div>
+            <Title className="text-[28px] leading-[34px]">Unlock every console</Title>
+            <ul className="mt-[18px] flex flex-col gap-3.5 short:gap-2.5">
+              {PERKS.map((perk) => (
+                <li
+                  key={perk}
+                  className="flex items-center gap-2.5 text-[15px] leading-[22px] text-pale"
+                >
+                  <Image src="/icons/perk.svg" alt="" width={22} height={22} />
+                  {perk}
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="plan-card flex flex-col items-start gap-1 rounded-[22px] px-5 py-[18px]">
             <p className="rounded-lg bg-gold px-2 py-[5px] font-pixel text-[8px] leading-none text-ink">
               FIRST WEEK
@@ -199,7 +239,9 @@ function Paywall({ flow, update, go }: ScreenProps) {
               <span className="text-[34px] leading-[43px] font-bold text-white">$0.99</span>
               <span className="text-[15px] font-medium text-soft">for 7 days</span>
             </p>
-            <p className="text-[13px] leading-[17px] text-soft">Then $8.99 a week. Cancel any time.</p>
+            <p className="text-[13px] leading-[17px] text-soft">
+              Then $8.99 a week. Cancel any time.
+            </p>
           </div>
           <div className="flex h-7 items-center justify-between">
             <span id="remind-label" className="text-[14px] text-pale">
@@ -236,7 +278,10 @@ function Paywall({ flow, update, go }: ScreenProps) {
           {["Restore", "Terms", "Privacy"].map((link, i) => (
             <span key={link} className="flex items-center">
               {i > 0 && <span aria-hidden>·</span>}
-              <button type="button" className="h-11 min-w-11 px-2.5 focus-visible:-outline-offset-4">
+              <button
+                type="button"
+                className="h-11 min-w-11 px-2.5 focus-visible:-outline-offset-4"
+              >
                 {link}
               </button>
             </span>
