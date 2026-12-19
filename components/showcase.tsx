@@ -1,33 +1,43 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FIGMA_URL, INITIAL_FLOW, STEPS, type Flow, type Step } from "@/lib/data";
+import { VERSIONS } from "@/versions";
 import { FigmaIcon, RestartIcon } from "./icons";
 import { IphoneFrame, IphoneOverlay } from "./iphone-frame";
-import { SCREENS } from "./screens";
+import { VersionHistory } from "./version-history";
 
 const PILL =
   "inline-flex h-11 items-center gap-2.5 rounded-full px-5 text-[15px] font-medium transition-colors focus-visible:outline-violet";
 
-export function Prototype() {
-  const [flow, setFlow] = useState<Flow>(INITIAL_FLOW);
+export function Showcase() {
+  const [versionId, setVersionId] = useState(VERSIONS[0].id);
+  const [step, setStep] = useState(0);
+  // Changing the run remounts the prototype, which resets everything it remembers.
+  const [run, setRun] = useState(0);
   const phone = useRef<HTMLDivElement>(null);
-  const shownStep = useRef<Step>(flow.step);
+  const shownStep = useRef(step);
 
-  const update = (patch: Partial<Flow>) => setFlow((f) => ({ ...f, ...patch }));
-  const go = (step: Step) => update({ step });
-  const restart = () => setFlow(INITIAL_FLOW);
+  const version = VERSIONS.find(({ id }) => id === versionId) ?? VERSIONS[0];
+  const { Prototype, figmaUrl, steps } = version;
+  const { title, note } = steps[step];
+
+  const restart = () => {
+    setStep(0);
+    setRun((n) => n + 1);
+  };
+  const selectVersion = (id: string) => {
+    if (id === versionId) return;
+    setVersionId(id);
+    restart();
+  };
 
   useEffect(() => {
-    if (shownStep.current === flow.step) return;
-    shownStep.current = flow.step;
+    if (shownStep.current === step) return;
+    shownStep.current = step;
     phone.current
       ?.querySelector<HTMLElement>("[data-current] [data-step-title]")
       ?.focus({ preventScroll: true });
-  }, [flow.step]);
-
-  const { title, note } = STEPS[flow.step];
-  const Screen = SCREENS[flow.step];
+  }, [step]);
 
   return (
     <div className="min-h-dvh lg:grid lg:px-10 lg:py-8">
@@ -42,7 +52,7 @@ export function Prototype() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href={FIGMA_URL}
+              href={figmaUrl}
               target="_blank"
               rel="noreferrer"
               className={`${PILL} bg-night text-white hover:bg-violet`}
@@ -59,6 +69,7 @@ export function Prototype() {
               Restart
             </button>
           </div>
+          <VersionHistory versions={VERSIONS} current={version.id} onSelect={selectVersion} />
         </aside>
 
         <div className="stage max-lg:w-screen max-lg:max-w-[430px]">
@@ -67,16 +78,19 @@ export function Prototype() {
               ref={phone}
               className="phone relative h-dvh overflow-hidden lg:h-[844px] lg:rounded-[44px]"
             >
-              <section key={flow.step} aria-label={title} data-current className="screen">
-                <Screen flow={flow} update={update} go={go} restart={restart} />
-              </section>
+              <Prototype
+                key={`${version.id}-${run}`}
+                step={step}
+                onStepChange={setStep}
+                onRestart={restart}
+              />
               <IphoneOverlay />
             </div>
           </IphoneFrame>
         </div>
         <aside aria-live="polite" className="hidden min-h-[190px] max-w-[300px] lg:block">
           <p className="font-pixel text-[12px] leading-[18px] text-violet">
-            0{flow.step + 1} {title}
+            0{step + 1} {title}
           </p>
           <p className="mt-3 text-[17px] leading-[26px] text-[#574a80]">{note}</p>
         </aside>

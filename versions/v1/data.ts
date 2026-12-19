@@ -1,5 +1,3 @@
-export const FIGMA_URL = "https://www.figma.com/design/012t33xm41VlPAbqGB7e0h";
-
 export type Gradient = readonly [from: string, to: string];
 
 export const CONSOLES = [
@@ -51,17 +49,13 @@ export const STEPS = [
   },
 ];
 
-export type Step = 0 | 1 | 2 | 3 | 4;
-
 export type Flow = {
-  step: Step;
   picked: string[];
   skin: SkinId;
   remind: boolean;
 };
 
 export const INITIAL_FLOW: Flow = {
-  step: 0,
   picked: ["pc", "h16"],
   skin: "neon",
   remind: true,

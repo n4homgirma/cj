@@ -1,12 +1,12 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { CONSOLES, PERKS, SKIN_IDS, SKINS, countConsoles, type Flow, type Step } from "@/lib/data";
+import { CONSOLES, PERKS, SKIN_IDS, SKINS, countConsoles, type Flow } from "./data";
 import { Cartridge, Controller, Cta, IconButton } from "./parts";
 
 export type ScreenProps = {
   flow: Flow;
   update: (patch: Partial<Flow>) => void;
-  go: (step: Step) => void;
+  go: (step: number) => void;
   restart: () => void;
 };
 
@@ -126,14 +126,14 @@ function PickConsoles({ flow, update, go }: ScreenProps) {
                 {selected && (
                   <span className="pop absolute top-3 right-3 grid size-6 place-items-center">
                     <Image
-                      src="/icons/badge.svg"
+                      src="/v1/icons/badge.svg"
                       alt=""
                       width={24}
                       height={24}
                       className="absolute"
                     />
                     <Image
-                      src="/icons/check.svg"
+                      src="/v1/icons/check.svg"
                       alt=""
                       width={14}
                       height={14}
@@ -225,7 +225,7 @@ function Paywall({ flow, update, go }: ScreenProps) {
                   key={perk}
                   className="flex items-center gap-2.5 text-[15px] leading-[22px] text-pale"
                 >
-                  <Image src="/icons/perk.svg" alt="" width={22} height={22} />
+                  <Image src="/v1/icons/perk.svg" alt="" width={22} height={22} />
                   {perk}
                 </li>
               ))}

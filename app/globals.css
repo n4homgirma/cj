@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../versions/v1/styles.css";
 
 @theme {
   --color-night: #0b0620;
@@ -34,23 +35,6 @@
   }
 }
 
-/* Registered so gradient colors can transition when the skin changes. */
-@property --skin-from {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #2ee6ff;
-}
-@property --skin-to {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #7b2ff7;
-}
-@property --skin-button {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #ff3ea5;
-}
-
 @layer base {
   body {
     background: var(--color-night);
@@ -76,7 +60,6 @@
 @layer components {
   .phone {
     container: phone / size;
-    background: radial-gradient(50% 50% at 50% 50%, #3a1580, #160a36 55%, #0b0620);
   }
 
   /* Desktop: scale the 414x868 iPhone so the page fills the window height without scrolling.
@@ -100,107 +83,6 @@
     display: flex;
     flex-direction: column;
     overflow: hidden auto;
-  }
-  .cta {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: linear-gradient(90deg, #ff3ea5, #ff8a3d 50%, #ffe27a);
-    box-shadow: 0 10px 28px #ff3ea573;
-    transition:
-      scale 120ms ease-out,
-      box-shadow 200ms;
-  }
-  .cta:active:not(:disabled) {
-    scale: 0.97;
-  }
-  .cta:disabled {
-    background: var(--color-panel-on);
-    box-shadow: none;
-  }
-  .cta::after {
-    content: "";
-    position: absolute;
-    z-index: -1; /* behind the label, above the button gradient */
-    inset: 0 auto 0 0;
-    width: 30%;
-    background: linear-gradient(90deg, transparent, #ffffff8c, transparent);
-    transform: translateX(-160%) skewX(-20deg);
-  }
-  .cta:not(:disabled)::after {
-    animation: shine 3.2s ease-in-out infinite;
-  }
-
-  .controller {
-    position: relative;
-    flex: none;
-    width: calc(320 * var(--u));
-    height: calc(149.33 * var(--u));
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--skin-from), var(--skin-to));
-    box-shadow: 0 0 calc(42.67 * var(--u)) color-mix(in srgb, var(--skin-from) 45%, transparent);
-    transition:
-      --skin-from 400ms ease,
-      --skin-to 400ms ease,
-      --skin-button 400ms ease;
-  }
-  .controller > span {
-    position: absolute;
-    left: calc(var(--x) * var(--u));
-    top: calc(var(--y) * var(--u));
-    width: calc(var(--w) * var(--u));
-    height: calc(var(--h) * var(--u));
-    border-radius: calc(var(--r) * var(--u));
-  }
-
-  .plan-card {
-    border: 2px solid transparent;
-    background:
-      linear-gradient(var(--color-panel), var(--color-panel)) padding-box,
-      linear-gradient(90deg, var(--color-magenta), var(--color-gold), var(--color-cyan)) border-box;
-  }
-
-  .float {
-    animation: float var(--float-time) ease-in-out var(--float-delay) infinite alternate;
-  }
-  .pop {
-    animation: pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
-  }
-  .coin {
-    animation: coin 900ms cubic-bezier(0.2, 0.9, 0.3, 1.1) 120ms backwards;
-  }
-}
-
-@keyframes shine {
-  0%,
-  35% {
-    transform: translateX(-160%) skewX(-20deg);
-  }
-  80%,
-  100% {
-    transform: translateX(440%) skewX(-20deg);
-  }
-}
-@keyframes float {
-  from {
-    transform: translateY(6px);
-  }
-  to {
-    transform: translateY(-10px);
-  }
-}
-@keyframes pop {
-  from {
-    transform: scale(0);
-  }
-}
-@keyframes coin {
-  from {
-    opacity: 0;
-    transform: perspective(700px) translateY(40px) rotateY(-540deg) scale(0.4);
-  }
-  to {
-    transform: perspective(700px) translateY(0) rotateY(0) scale(1);
   }
 }
 

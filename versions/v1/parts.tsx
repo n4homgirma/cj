@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ComponentProps, CSSProperties } from "react";
-import { SKINS, type Gradient, type SkinId } from "@/lib/data";
+import { SKINS, type Gradient, type SkinId } from "./data";
 
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
@@ -35,7 +35,7 @@ export function IconButton({
       onClick={onClick}
       className={`grid size-11 shrink-0 place-items-center rounded-full ${className}`}
     >
-      <Image src={`/icons/${icon}.svg`} alt="" width={size} height={size} />
+      <Image src={`/v1/icons/${icon}.svg`} alt="" width={size} height={size} />
     </button>
   );
 }
@@ -76,8 +76,8 @@ export function Cartridge({
 const CONTROLLER_PARTS = [
   { x: 36.27, y: 65.07, w: 61.87, h: 19.2, r: 4.27, color: "#160a36" },
   { x: 57.6, y: 43.73, w: 19.2, h: 61.87, r: 4.27, color: "#160a36" },
-  { x: 247.47, y: 46.93, w: 32, h: 32, r: 16, color: "var(--skin-button)" },
-  { x: 209.07, y: 74.67, w: 32, h: 32, r: 16, color: "var(--skin-button)" },
+  { x: 247.47, y: 46.93, w: 32, h: 32, r: 16, color: "var(--v1-skin-button)" },
+  { x: 209.07, y: 74.67, w: 32, h: 32, r: 16, color: "var(--v1-skin-button)" },
   { x: 125.87, y: 102.4, w: 29.87, h: 9.6, r: 4.8, color: "#0000004d" },
   { x: 162.13, y: 102.4, w: 29.87, h: 9.6, r: 4.8, color: "#0000004d" },
 ];
@@ -87,9 +87,9 @@ export function Controller({ skin, width }: { skin: SkinId; width: number }) {
   const style: Vars = {
     // Never wider than the screen minus its 24px side padding.
     "--u": `calc(min(${width}px, 100cqw - 48px) / 320)`,
-    "--skin-from": body[0],
-    "--skin-to": body[1],
-    "--skin-button": button,
+    "--v1-skin-from": body[0],
+    "--v1-skin-to": body[1],
+    "--v1-skin-button": button,
   };
   return (
     <div className="controller" style={style} aria-hidden>

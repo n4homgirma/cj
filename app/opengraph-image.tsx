@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { CONSOLES } from "@/lib/data";
+import { CONSOLES } from "@/versions/v1/data";
 
 export const alt = "Retrofy concept by Nahom Girma: onboarding and paywall prototype";
 export const size = { width: 1200, height: 630 };
@@ -55,8 +55,17 @@ export default function OpenGraphImage() {
               background: `linear-gradient(180deg, ${colors[0]}, ${colors[1]})`,
             }}
           >
-            <div style={{ width: 117, height: 84, borderRadius: 12, background: "rgba(255,255,255,0.85)" }} />
-            <div style={{ width: 93, height: 15, borderRadius: 4, background: "rgba(0,0,0,0.25)" }} />
+            <div
+              style={{
+                width: 117,
+                height: 84,
+                borderRadius: 12,
+                background: "rgba(255,255,255,0.85)",
+              }}
+            />
+            <div
+              style={{ width: 93, height: 15, borderRadius: 4, background: "rgba(0,0,0,0.25)" }}
+            />
           </div>
         ))}
       </div>

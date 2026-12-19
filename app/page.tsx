@@ -1,5 +1,5 @@
-import { Prototype } from "@/components/prototype";
+import { Showcase } from "@/components/showcase";
 
 export default function Home() {
-  return <Prototype />;
+  return <Showcase />;
 }
