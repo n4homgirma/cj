@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../versions/v1/styles.css";
+@import "../versions/v2/styles.css";
 
 @theme {
   --color-night: #0b0620;
