@@ -9,8 +9,6 @@ export type PrototypeProps = {
 
 export type Version = {
   id: string;
-  date: string;
-  summary: string;
   figmaUrl: string;
   /** One entry per step; shown beside the phone. */
   steps: { title: string; note: string }[];
