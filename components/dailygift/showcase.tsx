@@ -50,9 +50,9 @@ export function DailyGiftShowcase() {
           </a>
         </aside>
 
-        <div className="max-lg:w-screen max-lg:max-w-[430px]">
+        <div className="stage max-lg:w-screen max-lg:max-w-[430px]">
           <IphoneFrame>
-            <div className="relative h-dvh overflow-hidden lg:h-[844px] lg:rounded-[44px]">
+            <div className="phone relative h-dvh overflow-hidden lg:h-[844px] lg:rounded-[44px]">
               <DailyGiftHome />
               <IphoneOverlay />
             </div>
