@@ -3,24 +3,28 @@ import { IphoneFrame, IphoneOverlay } from "@/components/iphone-frame";
 import { DailyGiftHome } from "./home";
 
 const FIGMA_URL =
-  "https://www.figma.com/design/012t33xm41VlPAbqGB7e0h/Retrofy-concept-for-CJ-Apps?node-id=42-1838";
+  "https://www.figma.com/design/012t33xm41VlPAbqGB7e0h/Retrofy-concept-for-CJ-Apps?node-id=55-6355";
 
 const CHANGES = [
   {
-    title: "One balance",
-    note: "The coin balance showed twice, in the top bar and in the balance card. It now lives only in the card, and Referrals moves up into its place as an Invite pill.",
+    title: "The balance card becomes a plan",
+    note: "Balance, the 15,000 goal and the 3 fastest tasks to get there, in one card. Tap a task to see the goal fill up.",
   },
   {
-    title: "Goal at a glance",
-    note: "The card reads 12,450 /15,000, so you see how close you are to a cashout in one line. The progress bar runs the full width.",
+    title: "3 ways to earn above the fold",
+    note: "The current screen shows one survey before you scroll. Now the first screen has three, plus the daily gift.",
   },
   {
-    title: "Sections in containers",
-    note: "Brand surveys, Partner offers and Play & Earn each sit in their own card, so it is clear where one ends and the next starts.",
+    title: "Daily gift on home",
+    note: "The app is called DailyGift, so the 7-day streak gets its own strip with a one-tap claim.",
   },
   {
-    title: "Four tabs",
-    note: "With Referrals in the top bar, the tab bar drops to Earn, Rewards, Cashout and Profile, and each tab gets a wider tap area.",
+    title: "Chips and lighter sections",
+    note: "Filter chips jump to surveys, offers or games. Surveys became compact tiles, offers became rows.",
+  },
+  {
+    title: "One balance, four tabs",
+    note: "The coin balance left the top bar, and Referrals moved up as an Invite pill.",
   },
 ];
 
@@ -33,11 +37,11 @@ export function DailyGiftShowcase() {
             CJ APPS TEST TASK
           </p>
           <h1 className="mt-5 text-[34px] leading-[1.12] font-bold tracking-tight text-balance">
-            DailyGift home, layout fixes
+            DailyGift home redesign
           </h1>
           <p className="mt-5 text-[15px] leading-6 text-[#55584d]">
-            Same components as the live app. This pass only changes the layout, to cut repetition
-            and give earning more room. By Nahom Girma.
+            Built from the live app&apos;s components. The full process, research, audit and six
+            iterations, is in Figma. By Nahom Girma. Game art and logos are stand-ins here.
           </p>
           <a
             href={FIGMA_URL}

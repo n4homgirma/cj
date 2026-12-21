@@ -5,9 +5,9 @@ import { DailyGiftShowcase } from "@/components/dailygift/showcase";
 const sora = Sora({ weight: ["600", "700", "800"], subsets: ["latin"], variable: "--font-sora" });
 const manrope = Manrope({ weight: ["500", "600", "700"], subsets: ["latin"], variable: "--font-manrope" });
 
-const title = "DailyGift home, layout fixes by Nahom Girma";
+const title = "DailyGift home redesign by Nahom Girma";
 const description =
-  "A layout pass on the DailyGift home screen for the CJ Apps test task: one balance, a goal at a glance, sections in containers and a four-tab bar.";
+  "A redesign of the DailyGift home screen for the CJ Apps test task: the balance card becomes a plan to the next cashout, a daily gift strip, filter chips and a four-tab bar.";
 
 export const metadata: Metadata = {
   title,
