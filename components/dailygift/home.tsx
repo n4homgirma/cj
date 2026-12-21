@@ -38,7 +38,7 @@ function Logo({ brand, size }: { brand: Brand; size: number }) {
       className="grid shrink-0 place-items-center overflow-hidden rounded-[12px]"
       style={{ width: size, height: size, background: brand.bg }}
     >
-      <span className="whitespace-nowrap" style={{ transform: `scale(${size / 64})` }}>
+      <span className="whitespace-nowrap" style={{ transform: `scale(${size / 92})` }}>
         {brand.mark}
       </span>
     </span>
