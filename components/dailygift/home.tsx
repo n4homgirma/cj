@@ -36,9 +36,11 @@ function Logo({ brand, size }: { brand: Brand; size: number }) {
     <span
       aria-hidden
       className="grid shrink-0 place-items-center overflow-hidden rounded-[12px]"
-      style={{ width: size, height: size, background: brand.bg, fontSize: size / 4 }}
+      style={{ width: size, height: size, background: brand.bg }}
     >
-      <span className="scale-[0.8]">{brand.mark}</span>
+      <span className="whitespace-nowrap" style={{ transform: `scale(${size / 64})` }}>
+        {brand.mark}
+      </span>
     </span>
   );
 }
