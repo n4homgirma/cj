@@ -16,7 +16,7 @@ const CHANGES = [
   },
   {
     title: "Daily gift on home",
-    note: "The app is called DailyGift, so the 7-day streak gets its own strip with a one-tap claim.",
+    note: "The app is called DailyGift, so the week gets its own strip with a one-tap claim. The streak counter stays in the top bar.",
   },
   {
     title: "Chips and lighter sections",

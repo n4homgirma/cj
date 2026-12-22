@@ -69,6 +69,9 @@ function TopBar() {
           <span className="grid size-5 place-items-center rounded-full bg-[#c4703a] text-[11px]">⚡</span>
           6,7<span className="font-semibold text-white/45">/10K XP</span>
         </Pill>
+        <Pill label="2 day streak">
+          <span className="text-[14px]">🔥</span>2
+        </Pill>
         <Pill label="4 tickets">
           <span className="grid size-5 place-items-center rounded-[5px] bg-[#2b8cff] text-[11px]">★</span>4
         </Pill>
